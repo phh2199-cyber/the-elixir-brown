@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>디엘릭서 브라운 효소 | 대사 활력을 깨우는 100만 유닛의 힘</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100;300;400;500;700;900&family=Playfair+Display:wght@700&display=swap');
+        
+        :root {
+            --primary-brown: #4A3728;
+            --light-brown: #8D7765;
+            --accent-gold: #C5A059;
+            --cream: #F9F7F2;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #fff;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .serif { font-family: 'Playfair Display', serif; }
+        
+        .bg-brown-gradient {
+            background: linear-gradient(135deg, #2D221A 0%, #4A3728 100%);
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .seesaw-container {
+            perspective: 1000px;
+        }
+
+        .seesaw {
+            transition: transform 1s ease-in-out;
+            transform-origin: center;
+        }
+
+        .btn-gold {
+            background-color: var(--accent-gold);
+            color: white;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-gold:hover {
+            background-color: #B38F48;
+            transform: scale(1.05);
+        }
+
+        .sticky-cta {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .sticky-cta.show {
+            transform: translateY(0);
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+            border-radius: 2rem;
+        }
+
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
+        <div class="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
+            <h1 class="text-xl font-bold tracking-tighter text-brown-900 serif">THE ELIXIR <span class="text-xs font-light block -mt-1 tracking-widest text-gold-600">BROWN ENZYME</span></h1>
+            <button onclick="goToOrder()" class="bg-[#4A3728] text-white px-5 py-2 rounded-full text-sm font-medium hover:bg-black transition-colors">구매하기</button>
+        </div>
+    </header>
+
+    <!-- Section 1: Hero -->
+    <section class="relative h-screen flex items-center justify-center bg-brown-gradient text-white overflow-hidden pt-16">
+        <div class="absolute inset-0 opacity-40">
+            <div class="absolute inset-0 bg-black/30"></div>
+            <img src="images/KakaoTalk_20251222_130631756.jpg" alt="디엘릭서 브라운 효소 패키지" class="w-full h-full object-cover">
+        </div>
+        <div class="relative z-10 text-center px-6 fade-in" id="hero-text">
+            <h2 class="text-lg md:text-xl font-light tracking-widest mb-4 opacity-80 underline underline-offset-8 decoration-[#C5A059]">생명 에너지의 균형을 되찾다</h2>
+            <p class="text-4xl md:text-6xl font-bold leading-tight mb-8 serif">
+                먹을수록 피곤한 당신,<br>
+                에너지 효율의 <span class="text-[#C5A059]">정점</span>
+            </p>
+            <div class="w-16 h-1 bg-[#C5A059] mx-auto mb-8"></div>
+            <p class="text-lg md:text-xl font-light leading-relaxed opacity-90">
+                내 몸의 효소는 '대사'에만 집중하도록<br>
+                소화는 브라운 효소에게 맡기세요.
+            </p>
+            <div class="mt-12 animate-bounce">
+                <i class="fa-solid fa-chevron-down text-2xl opacity-50"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Problem -->
+    <section class="py-24 bg-white px-6">
+        <div class="max-w-4xl mx-auto text-center mb-16 fade-in">
+            <span class="text-[#C5A059] font-bold tracking-widest text-sm uppercase mb-2 block">The Warning</span>
+            <h3 class="text-3xl md:text-4xl font-bold text-[#2D221A] mb-6 leading-snug">점심만 먹으면 왜 졸음이 쏟아질까요?</h3>
+            <p class="text-gray-600 leading-relaxed">
+                그건 당신의 몸이 생존을 위해 모든 에너지를<br>
+                '소화'라는 노동에 쏟아붓고 있기 때문입니다.
+            </p>
+        </div>
+
+        <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="bg-gray-50 p-8 rounded-3xl border border-gray-100 fade-in">
+                <h4 class="text-xl font-bold mb-6">나이와 효소의 상관관계</h4>
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center text-sm">
+                        <span>20대 (보유량 100%)</span>
+                        <div class="w-2/3 h-4 bg-gray-200 rounded-full overflow-hidden">
+                            <div class="w-full h-full bg-[#8D7765]"></div>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center text-sm">
+                        <span>40대 (보유량 50%)</span>
+                        <div class="w-2/3 h-4 bg-gray-200 rounded-full overflow-hidden">
+                            <div class="w-1/2 h-full bg-[#4A3728]"></div>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center text-sm text-red-600 font-bold">
+                        <span>80대 (보유량 3%)</span>
+                        <div class="w-2/3 h-4 bg-gray-200 rounded-full overflow-hidden">
+                            <div class="w-[3%] h-full bg-red-500"></div>
+                        </div>
+                    </div>
+                </div>
+                <p class="mt-6 text-xs text-gray-400">*출처: 효소영양학개론 (2003)</p>
+            </div>
+            <div class="bg-[#F9F7F2] p-8 rounded-3xl border border-[#EBE3D5] flex items-center justify-center fade-in">
+                <div class="text-center">
+                    <i class="fa-solid fa-clock-rotate-left text-4xl text-[#C5A059] mb-4"></i>
+                    <p class="text-lg font-bold">시간을 돌릴 순 없지만<br>효소는 채울 수 있습니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Experiment (동영상 섹션) -->
+    <section class="py-24 bg-gray-50 px-6">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12 fade-in">
+                <p class="text-[#C5A059] font-bold mb-2">Real Experiment</p>
+                <h3 class="text-3xl font-bold text-[#2D221A] mb-4">눈으로 확인하는 분해의 속도</h3>
+                <p class="text-gray-500">탄수화물의 집합체인 '핫도그'가 2시간 만에 어떻게 변할까요?</p>
+            </div>
+            
+            <div class="video-container shadow-2xl fade-in">
+                <video autoplay muted loop playsinline poster="KakaoTalk_20251222_130631756.jpg">
+                    <source src="images/KakaoTalk_20251222_130635713.mp4" type="video/mp4">
+                </video>
+            </div>
+            
+            <div class="mt-12 grid grid-cols-2 gap-4 text-center fade-in">
+                <div class="p-4 bg-white rounded-2xl border border-gray-100">
+                    <p class="text-xs text-gray-400 mb-1">일반 물</p>
+                    <p class="font-bold text-gray-800">변화 없음</p>
+                </div>
+                <div class="p-4 bg-white rounded-2xl border-2 border-[#C5A059]">
+                    <p class="text-xs text-[#C5A059] mb-1">브라운 효소 투입</p>
+                    <p class="font-bold text-[#4A3728]">완전 분해 완료</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: USP 1 -->
+    <section class="py-24 bg-white px-6">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16 fade-in">
+                <p class="text-gray-400 font-medium mb-2">Point 01. High Potency</p>
+                <h3 class="text-3xl font-bold text-[#2D221A] mb-6">압도적 역가가 만드는 결과</h3>
+            </div>
+            
+            <div class="rounded-[40px] overflow-hidden shadow-xl mb-12 fade-in">
+                <img src="images/KakaoTalk_20251222_130631756_03.jpg" alt="아밀라아제 100만 유닛, 프로테아제 5000 유닛" class="w-full">
+            </div>
+
+            <div class="max-w-2xl mx-auto text-center fade-in">
+                <p class="text-lg text-gray-600 leading-relaxed">
+                    수치만 높인 정제 효소가 아닙니다.<br>
+                    곡물 및 과채를 자연 발효하여 완성한<br>
+                    <b>순수 고역가 효소</b>의 에너지를 직접 경험하세요.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Experience -->
+    <section class="py-24 bg-[#F9F7F2] px-6">
+        <div class="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-12">
+            <div class="w-full md:w-1/2 fade-in">
+                <img src="images/KakaoTalk_20251222_130631756_02.jpg" alt="브라운 효소 가루 입자" class="rounded-[40px] shadow-lg">
+            </div>
+            <div class="w-full md:w-1/2 fade-in">
+                <p class="text-[#C5A059] font-bold mb-2">Point 02. Pure Grain</p>
+                <h3 class="text-3xl font-bold text-[#2D221A] mb-6 leading-tight">입안에서 사르르 녹는<br>눈꽃 입자 공법</h3>
+                <p class="text-gray-600 mb-8">
+                    텁텁한 효소의 편견을 깼습니다.<br>
+                    미세하고 부드러운 분말 제형으로 물 없이도 고소하게 섭취 가능하며, 
+                    자연 유래 곡물 본연의 풍미를 느낄 수 있습니다.
+                </p>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-white p-4 rounded-2xl text-center">
+                        <p class="text-sm font-bold">인공향료 Zero</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl text-center">
+                        <p class="text-sm font-bold">인공감미료 Zero</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6: Summary & Ingredients -->
+    <section class="py-24 bg-white px-6">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16 fade-in">
+                <h3 class="text-3xl font-bold text-[#2D221A] mb-4 italic serif">"The Synergetic Blend"</h3>
+                <p class="text-gray-500">효소 하나로 챙기는 식후 밸런스</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 fade-in">
+                <div class="p-8 bg-gray-50 rounded-3xl border border-gray-100">
+                    <h4 class="text-lg font-bold text-[#C5A059] mb-4">혈당 케어 원료</h4>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        바나바잎, 여주, 돼지감자 배합으로<br>
+                        탄수화물 섭취 후의 불안함을 덜어드립니다.
+                    </p>
+                </div>
+                <div class="p-8 bg-gray-50 rounded-3xl border border-gray-100">
+                    <h4 class="text-lg font-bold text-[#4A3728] mb-4">전통 소화 원료</h4>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        진피, 매실, 감초 추출물을 더해<br>
+                        예민한 속까지 부드럽게 진정시킵니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 7: Final Offer -->
+    <section class="py-32 bg-[#2D221A] text-white px-6 overflow-hidden">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-12">
+            <div class="w-full md:w-1/2 fade-in">
+                <p class="text-[#C5A059] font-bold mb-4">Premium Health Solution</p>
+                <h3 class="text-4xl md:text-5xl font-bold mb-8 serif">내 몸을 위한<br>현명한 에너지 선택</h3>
+                <p class="text-lg opacity-70 mb-10">
+                    비우는 것이 채우는 것의 시작입니다.<br>
+                    오늘부터 디엘릭서 브라운과 함께<br>
+                    무겁고 지친 일상을 가볍게 비워내세요.
+                </p>
+                <div class="flex flex-col gap-4">
+                    <button onclick="goToOrder()" class="btn-gold py-5 rounded-2xl text-xl font-bold">지금 최저가로 구매하기</button>
+                    <p class="text-center text-xs opacity-50 italic">"30,000명 이상의 고객이 이미 경험했습니다."</p>
+                </div>
+            </div>
+            <div class="w-full md:w-1/2 relative fade-in">
+                <img src="images/KakaoTalk_20251222_130631756_04.jpg" alt="디엘릭서 브라운 효소 1박스" class="relative z-10 w-full transform md:scale-110 drop-shadow-[0_35px_35px_rgba(0,0,0,0.5)]">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-20 bg-gray-50 border-t border-gray-100 px-6">
+        <div class="max-w-4xl mx-auto text-xs text-gray-400 leading-relaxed text-center">
+            <p class="mb-4">본 페이지에 표시된 이미지는 연출된 컷이며 실물과 다를 수 있습니다.</p>
+            <p>제조원: (주)제너럴바이오 | 판매원: (주)지쿱 | 상호명: 디엘릭서 브라운 효소</p>
+            <p class="mt-8 opacity-50">© 2025 THE ELIXIR BROWN. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Sticky Bottom CTA -->
+    <div class="sticky-cta px-4 pb-4 md:hidden" id="sticky-cta">
+        <button onclick="goToOrder()" class="w-full btn-gold py-4 rounded-xl text-lg font-bold shadow-2xl">30일 활력 루틴 시작하기</button>
+    </div>
+
+    <script>
+        // 주문 페이지 URL
+        const ORDER_URL = "https://vcshop.gcoop.com/kr/nonMemberOrder?no=88&signature=7fd15bd3544b892f50fc831d1895d9a37aa1bd69579d7bec7699b8c5fb1c254b";
+
+        // 구매 페이지 이동 함수
+        function goToOrder() {
+            window.location.href = ORDER_URL;
+        }
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Sticky CTA show logic
+        window.addEventListener('scroll', () => {
+            const stickyCta = document.getElementById('sticky-cta');
+            if (window.scrollY > 800) {
+                stickyCta.classList.add('show');
+            } else {
+                stickyCta.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>
